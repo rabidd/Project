@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budget Calculation</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-with-back">
+                <button id="backBtn" class="btn btn-secondary">← Back to List</button>
+                <h1>Budget Calculation</h1>
+                <div class="language-selector">
+                    <button id="langBtn" class="btn-lang">
+                        <span id="currentLangFlag">🇬🇧</span>
+                        <span id="currentLangCode">EN</span>
+                    </button>
+                    <div id="langDropdown" class="lang-dropdown">
+                        <button class="lang-option" data-lang="en">
+                            <span class="lang-flag">🇬🇧</span>
+                            <span class="lang-name">English</span>
+                        </button>
+                        <button class="lang-option" data-lang="ru">
+                            <span class="lang-flag">🇷🇺</span>
+                            <span class="lang-name">Русский</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <main>
+            <div class="calculation-details">
+                <div class="iteration-info">
+                    <div class="version-badge">
+                        <span id="versionLabel">Current Version</span>
+                        <span id="saveIndicator" class="save-indicator" style="display: none;"></span>
+                    </div>
+                    <select id="versionSelector" class="version-selector" style="display: none;">
+                        <!-- Versions populated by JS -->
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="calculationName">Calculation Name:</label>
+                    <input type="text" id="calculationName" placeholder="Enter calculation name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="totalBudget">Total Budget:</label>
+                    <input type="text" id="totalBudget" class="currency-input" placeholder="0.00">
+                </div>
+
+                <div class="form-group bandwidth-group" id="bandwidthGroup" style="display: none;">
+                    <label for="bandwidthPercent">Available Budget for Raises (%):</label>
+                    <div class="bandwidth-wrapper">
+                        <input type="range" id="bandwidthSlider" min="0" max="100" step="0.1" value="0" class="bandwidth-slider">
+                        <div class="bandwidth-value-row">
+                            <input type="number" id="bandwidthPercent" placeholder="e.g., 5" min="0" max="100" step="0.1" value="0" class="bandwidth-input">
+                            <span class="bandwidth-percent">%</span>
+                        </div>
+                    </div>
+                    <div class="bandwidth-input-wrapper">
+                        <div class="bandwidth-summary">
+                            <div class="bandwidth-info-row">
+                                <span>Current Budget:</span>
+                                <span id="currentBudgetDisplay">$0.00</span>
+                            </div>
+                            <div class="bandwidth-info-row highlight">
+                                <span>Available for Raises:</span>
+                                <span id="availableBudgetDisplay">$0.00</span>
+                            </div>
+                            <div class="bandwidth-info-row total">
+                                <span>Total Budget:</span>
+                                <span id="calculatedTotalBudget">$0.00</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="bandwidthHistoryChart" class="bandwidth-history-chart" style="display: none;">
+                        <!-- Bandwidth history chart will be inserted here -->
+                    </div>
+                </div>
+
+                <div class="form-group billable-goal-group" id="billableGoalGroup" style="display: none;">
+                    <label for="billableGoal">Billable Goal (%):</label>
+                    <div class="billable-goal-wrapper">
+                        <input type="range" id="billableGoalSlider" min="0" max="100" step="1" value="0" class="billable-goal-slider">
+                        <div class="billable-goal-value-row">
+                            <input type="number" id="billableGoal" placeholder="0" min="0" max="100" step="1" value="0" class="billable-goal-input">
+                            <span class="billable-goal-percent">%</span>
+                        </div>
+                    </div>
+                    <div id="billableGoalHistoryChart" class="billable-goal-history-chart" style="display: none;">
+                        <!-- Billable goal history chart will be inserted here -->
+                    </div>
+                </div>
+                
+                <div class="budget-items">
+                    <h2>Budget Distribution</h2>
+                    <button id="addItemBtn" class="btn btn-secondary">+ Add Item</button>
+                    <div id="itemsList">
+                        <!-- Budget items will be added here -->
+                    </div>
+                </div>
+                
+                <div class="summary">
+                    <div class="summary-row">
+                        <span>Total Budget:</span>
+                        <span id="summaryTotal">$0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Distributed:</span>
+                        <span id="summaryDistributed">$0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Remaining:</span>
+                        <span id="summaryRemaining">$0.00</span>
+                    </div>
+                    <div id="raisesBudgetSummary" class="summary-row raises-budget-row" style="display: none;">
+                        <!-- Raises budget summary will appear here -->
+                    </div>
+                    <button id="autoBalanceBtn" class="btn btn-auto-balance" style="display: none;">⚖️ Autobalance All</button>
+                    <div id="iterationComparison" class="iteration-comparison" style="display: none;">
+                        <!-- Comparison data will appear here -->
+                    </div>
+                </div>
+                
+                <div class="actions" id="editActions">
+                    <button id="iterateBtn" class="btn btn-success">🔄 Create New Iteration</button>
+                    <button id="deleteBtn" class="btn btn-danger">Delete Calculation</button>
+                </div>
+                
+                <div class="actions" id="readonlyActions" style="display: none;">
+                    <button id="viewLatestBtn" class="btn btn-primary">View Latest Version</button>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="i18n.js"></script>
+    <script src="locales/en.js"></script>
+    <script src="locales/ru.js"></script>
+    <script src="modal.js"></script>
+    <script src="calculation.js"></script>
+</body>
+</html>

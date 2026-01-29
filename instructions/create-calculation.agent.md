@@ -1,0 +1,12 @@
+- Create new calculation by clicking "Create New Calculation" button on main page.
+- New calculation is automatically saved to `data/calculations.json` file.
+- Each calculation has unique ID generated from timestamp.
+- Default calculation starts with empty name, zero budget, and no items.
+- User is redirected to calculation detail page after creation.
+- All calculations appear in list on main page with summary information.
+- List shows: name, total budget, distributed amount, item count, last update time.
+- Click any calculation card to open and edit it.
+- Calculations are stored as JSON array in backend file system.
+- API endpoint `POST /api/calculations` handles creation.
+- Frontend sends calculation name to backend, receives full calculation object.
+- Backend generates ID, timestamps, and saves to file immediately.

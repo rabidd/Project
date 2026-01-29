@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budget Distribution App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Budget Distribution Calculator</h1>
+            <div class="language-selector">
+                <button id="langBtn" class="btn-lang">
+                    <span id="currentLangFlag">🇬🇧</span>
+                    <span id="currentLangCode">EN</span>
+                </button>
+                <div id="langDropdown" class="lang-dropdown">
+                    <button class="lang-option" data-lang="en">
+                        <span class="lang-flag">🇬🇧</span>
+                        <span class="lang-name">English</span>
+                    </button>
+                    <button class="lang-option" data-lang="ru">
+                        <span class="lang-flag">🇷🇺</span>
+                        <span class="lang-name">Русский</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+        
+        <main>
+            <div class="actions">
+                <button id="newCalculationBtn" class="btn btn-primary">Create New Calculation</button>
+            </div>
+            
+            <div class="calculations-list">
+                <h2>Existing Calculations</h2>
+                <div id="calculationsList">
+                    <!-- Calculations will be loaded here -->
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="i18n.js"></script>
+    <script src="locales/en.js"></script>
+    <script src="locales/ru.js"></script>
+    <script src="modal.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

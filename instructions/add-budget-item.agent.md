@@ -1,0 +1,12 @@
+- Add new budget item by clicking "+ Add Item" button.
+- Each item has three main fields: name, amount, and attributes array.
+- Item name is text field describing what budget is allocated for.
+- Amount is numeric field supporting decimals (step 0.01).
+- Items are displayed in expandable cards with header and attributes section.
+- Remove item by clicking "Remove" button in item header.
+- Item changes update `currentCalculation` object in memory.
+- Must click "Save Calculation" to persist changes to `data/calculations.json`.
+- Each item can have unlimited custom attributes (key-value pairs).
+- Items summary is calculated and displayed at bottom: total, distributed, remaining.
+- Remaining amount turns red if budget is exceeded.
+- All item data is sent to backend via `PUT /api/calculations/:id` endpoint.
